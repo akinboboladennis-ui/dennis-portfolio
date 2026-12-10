@@ -17,6 +17,8 @@ Key facts:
 - [Work](https://dennisakinbobola.com/work/): GoHighLevel case studies: funnels, CRM migrations, workflow automations, AI agents and white-label HighLevel builds for real clients.
 - [About](https://dennisakinbobola.com/about/): Dennis Akinbobola is a GoHighLevel Solutions Architect and HighLevel Certified Admin in Lagos, Nigeria, Top Rated Plus on Upwork with 60+ completed jobs.
 - [Contact](https://dennisakinbobola.com/contact/): Book a free call with GoHighLevel expert Dennis Akinbobola, or send a message about your CRM, automation or AI agent project. Replies within 24 hours.
+- [GoHighLevel migration service](https://dennisakinbobola.com/gohighlevel-migration/): Migration to GoHighLevel from Salesforce, Pipedrive, HubSpot, Systeme.io or ClickFunnels: contacts, pipelines, funnels and automations mapped, rebuilt, verified and switched over in one planned window.
+- [GoHighLevel for med spas](https://dennisakinbobola.com/gohighlevel-for-med-spas/): Lead follow-up, reminders, no-show recovery and AI receptionist systems for med spas; one spa went from 10% to 40% of new leads booking.
 
 ## Case studies
 - [Zero Leak Pipeline for a Med Spa](https://dennisakinbobola.com/work/medspa/): A two-phase GoHighLevel follow-up system that took a med spa from 10% to 40% of new leads booking an appointment.
@@ -37,6 +39,7 @@ Key facts:
 - [Pearlymedia Optometry](https://dennisakinbobola.com/work/pearly/): An optometry website presenting LASIK and eye-care services with clear booking paths.
 
 ## Guides
+- [Chiropractor missing calls during adjustments? How to stop losing new patients](https://dennisakinbobola.com/blog/chiropractor-missed-calls/): Missed-call text-back, an AI receptionist for breaks and after hours, care-plan recalls and reminders in GoHighLevel.
 - [Med spa leads not booking? The follow-up system that took one spa from 10% to 40%](https://dennisakinbobola.com/blog/med-spa-leads-not-booking/): Most med spa leads don't say no. They just never hear back fast enough, often enough. Here's the GoHighLevel follow-up I built that took one spa's lead-to-booking rate from 10% to 40%.
 - [7 CRM automations every service business should switch on first](https://dennisakinbobola.com/blog/crm-automations-day-one/): Before you add AI or fancy dashboards, these are the automations that stop leads slipping through the cracks.
 - [AI agents inside your CRM: what they should and shouldn't do](https://dennisakinbobola.com/blog/ai-agents-in-your-crm/): An AI agent is only as good as the system it sits on. Here's how I scope agents that actually help a business.
