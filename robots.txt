@@ -51,6 +51,7 @@ User-agent: Bytespider
 Disallow: /
 
 User-agent: *
+Disallow: /_automation/
 Allow: /
 Disallow: /404.html
 Disallow: /go/
