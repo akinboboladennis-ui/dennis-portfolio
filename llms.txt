@@ -39,6 +39,7 @@ Key facts:
 - [Pearlymedia Optometry](https://dennisakinbobola.com/work/pearly/): An optometry website presenting LASIK and eye-care services with clear booking paths.
 
 ## Guides
+- [HighLevel Voice AI now books jobs: how home service businesses stop losing calls](https://dennisakinbobola.com/blog/voice-ai-booking-home-services/): Voice AI in HighLevel's Flow Builder can now book, reschedule and cancel appointments on the call. A practical setup outline for HVAC, plumbing and cleaning businesses.
 - [Chiropractor missing calls during adjustments? How to stop losing new patients](https://dennisakinbobola.com/blog/chiropractor-missed-calls/): Missed-call text-back, an AI receptionist for breaks and after hours, care-plan recalls and reminders in GoHighLevel.
 - [Med spa leads not booking? The follow-up system that took one spa from 10% to 40%](https://dennisakinbobola.com/blog/med-spa-leads-not-booking/): Most med spa leads don't say no. They just never hear back fast enough, often enough. Here's the GoHighLevel follow-up I built that took one spa's lead-to-booking rate from 10% to 40%.
 - [7 CRM automations every service business should switch on first](https://dennisakinbobola.com/blog/crm-automations-day-one/): Before you add AI or fancy dashboards, these are the automations that stop leads slipping through the cracks.

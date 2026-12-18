@@ -62,5 +62,17 @@
   "chip": "Chiropractors",
   "sources": [],
   "topic_key": "missed-call-text-back"
+ },
+ {
+  "date": "2026-12-18",
+  "slug": "voice-ai-booking-home-services",
+  "title": "HighLevel Voice AI now books jobs: how home service businesses stop losing calls",
+  "chip": "GHL Update",
+  "sources": [
+   "https://www.gohighlevel.com/post/release-radar-blog-for-the-week-of-december-7th",
+   "https://help.gohighlevel.com/support/solutions/articles/155000005293",
+   "https://help.gohighlevel.com/support/solutions/articles/155000009134-getting-started-with-the-flow-based-builder-for-voice-ai"
+  ],
+  "topic_key": "voice-ai-flow-builder-appointment-booking"
  }
 ]
