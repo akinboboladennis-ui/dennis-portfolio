@@ -86,5 +86,17 @@
    "https://ideas.gohighlevel.com/announcements/loyalty-referral-workflow-triggers-and-actions"
   ],
   "topic_key": "loyalty-referral-programs"
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "ai-rebook-no-shows-dental-practices",
+  "title": "HighLevel's AI agent now chases no-shows: how dental practices refill the chair",
+  "chip": "GHL Update",
+  "sources": [
+   "https://ideas.gohighlevel.com/announcements/7-new-ways-for-your-ai-agent-to-reach-out-plus-send-delays",
+   "https://ideas.gohighlevel.com/announcements/your-ai-agent-can-now-start-conversations-on-whatsapp",
+   "https://help.gohighlevel.com/support/solutions/articles/155000009456-conversation-ai-outbound"
+  ],
+  "topic_key": "conversation-ai-outbound-appointment-status-triggers"
  }
 ]
