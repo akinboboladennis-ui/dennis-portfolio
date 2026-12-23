@@ -28,6 +28,8 @@ Rules:
 - If nothing new and useful shipped since the last post, write an evergreen "how to use feature X for business type Y" post on an established HighLevel feature instead, still verified against help.gohighlevel.com.
 
 ## Step 2: write it
+- Readability: paragraphs of 2–3 sentences (60 words max), a heading every 150–250 words, bold the key phrase of a list item, no walls of text. The page automatically gets a table of contents and an "In short" box.
+- `takeaways`: exactly 3 plain-text bullets (one sentence each) that answer the post's question on their own. These show at the top for skimmers and are what AI answers tend to quote.
 - Length 900–1,200 words of body (the script refuses anything outside ~850–1,300). British/US neutral, plain English, short paragraphs, second person ("you").
 - Structure for `body_html` (use only `<p> <h3> <ul><li> <b> <a>`):
   1. The business problem it solves (2 short paragraphs, concrete, no hype).

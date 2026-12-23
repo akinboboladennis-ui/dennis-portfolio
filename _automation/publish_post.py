@@ -23,6 +23,7 @@ post.json fields (all required unless marked optional):
   faq         list of [question, answer] pairs (3-5), plain text
   sources     list of [title, url] pairs: the official HighLevel pages the post relies on
   related     optional list of [label, url] internal links, e.g. ["GoHighLevel for med spas", "/gohighlevel-for-med-spas/"]
+  takeaways   list of 3 short plain-text bullet points shown in an "In short" box under the cover (required)
   link_from   list of 1-2 existing post slugs on a related topic, e.g. ["speed-to-lead"]. A "Related reading" link to the
               new post is added to each of them (builds topic clusters / internal authority). Required.
 """
@@ -135,8 +136,64 @@ def strip_routes(s):
     return re.sub(r'<a [^>]*>', fix, s)
 
 
+READ_CSS = ('<style id="rd-css">'
+ '#dpx .vlines{display:none}'
+ '#dpx .article .abody{max-width:680px}'
+ '#dpx .article .abody p{margin-bottom:20px}'
+ '#dpx .article .abody h3{line-height:1.25;margin:46px 0 14px;scroll-margin-top:110px}'
+ '#dpx .article .abody li{line-height:1.65}'
+ '#dpx .article .lead{font-size:19px;line-height:1.6;color:#b9c3e3;max-width:680px}'
+ '#dpx .article .toc,#dpx .article .tkw{max-width:680px;margin:0 0 22px;box-sizing:border-box;padding:20px 24px;border:1px solid rgba(124,196,255,.22);border-radius:16px;background:rgba(13,24,58,.45)}'
+ '#dpx .article .toc b,#dpx .article .tkw b{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#7cc4ff;margin-bottom:10px}'
+ '#dpx .article .toc ol{margin:0;padding-left:22px;list-style:decimal;display:flex;flex-direction:column;gap:6px;color:#8e9ac0}'
+ '#dpx .article .toc a{color:#d3dbf5;text-decoration:none;font-size:16px;line-height:1.5}#dpx .article .toc a:hover{color:#7cc4ff}'
+ '#dpx .article .tkw ul{margin:0;padding-left:20px;list-style:disc;display:flex;flex-direction:column;gap:8px}#dpx .article .tkw li{color:#eef2ff;font-size:17px;line-height:1.55}'
+ '@media(max-width:760px){#dpx .article .abody p{font-size:17px;line-height:1.7}#dpx .article .abody h3{font-size:23px}'
+ 'body.rd-down .ai-launch,body.rd-down #dpx .totop,body.rd-down #dpx .wa-fab{opacity:0!important;pointer-events:none!important;transform:translateY(24px)!important}}'
+ '</style>')
+READ_JS = ('<script id="rd-js">(function(){var y=scrollY;addEventListener("scroll",function(){var n=scrollY;'
+ 'if(Math.abs(n-y)>8){document.body.classList.toggle("rd-down",n>y&&n>400);y=n}},{passive:true});'
+ 'document.addEventListener("click",function(e){var a=e.target.closest(".toc a");if(!a)return;e.preventDefault();e.stopPropagation();'
+ 'var t=document.getElementById(a.getAttribute("href").slice(1));if(t)t.scrollIntoView({behavior:"smooth",block:"start"})},true)})();</script>')
+
+def _slug(t):
+    return re.sub(r'[^a-z0-9]+', '-', html.unescape(re.sub(r'<[^>]+>', '', t)).lower()).strip('-')[:60]
+
+def enhance(s, takeaways=None):
+    """Reading aids for a blog post page: CSS, hide-widgets-on-scroll JS, table of contents, optional key takeaways."""
+    if 'id="rd-css"' not in s:
+        s = s.replace('</head>', READ_CSS + '</head>', 1)
+    if 'id="rd-js"' not in s:
+        s = s.replace('</body>', READ_JS + '</body>', 1)
+    a0 = s.find('<div class="abody">')
+    if a0 < 0:
+        return s
+    a1 = s.find('<h3>Frequently asked questions</h3>', a0)
+    if a1 < 0: a1 = s.find('<h3>Sources</h3>', a0)
+    if a1 < 0: a1 = s.find('</div>\n  ', a0)
+    body = s[a0:a1]
+    heads = []
+    def addid(m):
+        txt = m.group(2); hid = _slug(txt)
+        heads.append((hid, txt))
+        return f'<h3 id="{hid}">{txt}</h3>'
+    body = re.sub(r'<h3( id="[^"]*")?>(.*?)</h3>', addid, body)
+    s = s[:a0] + body + s[a1:]
+    s = re.sub(r'<nav class="toc">.*?</nav>|<div class="tkw">.*?</div></div>', '', s, flags=re.S)
+    extra = ''
+    if takeaways:
+        extra += '<div class="tkw"><b>In short</b><div><ul>' + ''.join(f'<li>{esc(t)}</li>' for t in takeaways) + '</ul></div></div>'
+    words = len(re.sub(r'<[^>]+>', ' ', body).split())
+    if len(heads) >= 4 and words >= 600:
+        extra += '<nav class="toc"><b>In this article</b><ol>' + ''.join(f'<li><a href="#{h}">{t}</a></li>' for h, t in heads) + '</ol></nav>'
+    if extra:
+        a0 = s.find('<div class="abody">')
+        s = s[:a0] + extra + s[a0:]
+    return s
+
+
 def build(p):
-    for k in ['slug', 'title', 'desc', 'h1', 'lead', 'chip', 'mins', 'card', 'body_html', 'faq', 'sources', 'link_from']:
+    for k in ['slug', 'title', 'desc', 'h1', 'lead', 'chip', 'mins', 'card', 'body_html', 'faq', 'sources', 'link_from', 'takeaways']:
         if not p.get(k):
             die('missing field ' + k)
     slug = p['slug']
@@ -224,6 +281,7 @@ def build(p):
              f'<a href="{prev}" class="nextp"><span class="mute">Next article</span><b style="font-size:clamp(20px,2.2vw,28px);max-width:70%;text-align:right">{esc(prev_h1)} →</b></a>\n')
     s = s[:a0] + inner + s[a1:]
     s = strip_routes(s)
+    s = enhance(s, p.get('takeaways'))
     return s, prev, detail, img
 
 
