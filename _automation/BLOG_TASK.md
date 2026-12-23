@@ -14,13 +14,21 @@ Check these, newest first:
 
 Rules:
 - Pick an update from the last ~45 days that a non-technical business owner would care about: AI agents (Voice AI, Conversation AI), workflows/automations, calendars and booking, SMS/WhatsApp/email, reviews and reputation, payments and invoices, forms, reporting, mobile app, ads.
-- Read `_automation/posted.json` first. Do not repeat a feature that was already covered. Rotate the business type and category across posts (don't do two med spa posts in a row).
+- Read `_automation/posted.json` first. Do not repeat a feature that was already covered.
+- **Audience weighting (Dennis's priority markets).** At least 3 of every 4 posts must target one of: med spas / aesthetic clinics, chiropractors and other clinics, home service businesses, coaches and course creators, or agencies using HighLevel (white-label/SaaS). Any other industry at most 1 in 4. Don't use the same industry twice in a row.
+- **Topic clusters (this is how the site builds authority).** Every post must belong to one of these pillars and link to its pillar page:
+  - AI agents (Voice AI, Conversation AI, AI Employee) → pillar `/blog/ai-agents-in-your-crm/` and `/ai-assistant/`
+  - Lead follow-up, speed to lead, booking, reminders, no-shows → pillars `/blog/speed-to-lead/`, `/gohighlevel-for-med-spas/`
+  - Migrations, data, imports, CRM setup → pillars `/blog/migrate-to-gohighlevel/`, `/gohighlevel-migration/`
+  - SMS/WhatsApp/email deliverability and compliance → pillar `/blog/a2p-10dlc-explained/`
+  - Agencies, white-label, SaaS mode, snapshots → pillar `/blog/white-label-crm-agencies/`
+  Put the pillar links in `body_html` (natural anchor text) or `related`, and set `link_from` to 1–2 older post slugs in the same pillar (the script adds a "Related reading" link from them to the new post).
 - Every product fact (what it does, where it lives, which plan, beta or general availability) must come from the official pages you opened. If a detail isn't stated there, don't state it. Never invent menu paths, prices, limits or release dates.
 - Third-party blogs (automatetogrow.com, YouTube etc.) can be used for ideas, never as a source of facts, and never copy their wording or structure.
 - If nothing new and useful shipped since the last post, write an evergreen "how to use feature X for business type Y" post on an established HighLevel feature instead, still verified against help.gohighlevel.com.
 
 ## Step 2: write it
-- Length 700–1,100 words of body. British/US neutral, plain English, short paragraphs, second person ("you").
+- Length 900–1,200 words of body (the script refuses anything outside ~850–1,300). British/US neutral, plain English, short paragraphs, second person ("you").
 - Structure for `body_html` (use only `<p> <h3> <ul><li> <b> <a>`):
   1. The business problem it solves (2 short paragraphs, concrete, no hype).
   2. `<h3>What changed in HighLevel</h3>`: what the update does, in your own words, with a link to the official announcement.
@@ -36,6 +44,8 @@ Rules:
 - `related`: 1–2 internal links when relevant: `/gohighlevel-for-med-spas/`, `/gohighlevel-migration/`, `/blog/chiropractor-missed-calls/`, `/blog/speed-to-lead/`, `/blog/a2p-10dlc-explained/`, `/blog/ai-agents-in-your-crm/`, `/blog/crm-automations-day-one/`, `/blog/white-label-crm-agencies/`, `/ai-assistant/`, `/services/`.
 - `chip`: "GHL Update" for update posts, or the industry ("Med Spas", "Chiropractors", "Home Services", "Coaches", "Agencies") for evergreen ones. `cover_kicker`: e.g. "GoHighLevel update · Dec 2026".
 - Add `topic_key` (short id of the feature, e.g. "voice-ai-call-transfer") so future runs can avoid repeats.
+- Search intent: write the H1/title around what a business owner would actually type into Google (e.g. "how to stop no-shows at a dental practice", "GoHighLevel voice AI for plumbers"), and answer that question directly in the first two paragraphs. The FAQ questions should be real search questions too.
+- Expertise signals: write as Dennis (HighLevel Certified Admin, AI Implementation and Business Advisor certified). Use "here's how I'd set it up" framing, practical detail, and one honest caveat. Never invent experience or results.
 
 ## Step 3: publish
 ```bash
@@ -51,4 +61,4 @@ If the script prints CHECKS FAILED, fix the JSON and rerun (delete the half-buil
 ## Step 4: verify and report
 - Wait ~60 s, then `gh run list -L 1` should show the Pages deploy as success.
 - Confirm the live URL returns the new page (fetch https://dennisakinbobola.com/blog/<slug>/ with a web fetch tool; the shell can't reach the site).
-- Final message to Dennis (short): the post title + live link, the official source used, the business type targeted, and one suggested LinkedIn hook line he can post with it. If you had to skip publishing, say exactly why.
+- Final message to Dennis (short). Include the pillar it joined and which older posts now link to it, plus: the post title + live link, the official source used, the business type targeted, and one suggested LinkedIn hook line he can post with it. If you had to skip publishing, say exactly why.

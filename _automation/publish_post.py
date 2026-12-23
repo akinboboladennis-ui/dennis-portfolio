@@ -23,6 +23,8 @@ post.json fields (all required unless marked optional):
   faq         list of [question, answer] pairs (3-5), plain text
   sources     list of [title, url] pairs: the official HighLevel pages the post relies on
   related     optional list of [label, url] internal links, e.g. ["GoHighLevel for med spas", "/gohighlevel-for-med-spas/"]
+  link_from   list of 1-2 existing post slugs on a related topic, e.g. ["speed-to-lead"]. A "Related reading" link to the
+              new post is added to each of them (builds topic clusters / internal authority). Required.
 """
 import json, re, os, sys, glob, html, datetime, subprocess
 
@@ -134,7 +136,7 @@ def strip_routes(s):
 
 
 def build(p):
-    for k in ['slug', 'title', 'desc', 'h1', 'lead', 'chip', 'mins', 'card', 'body_html', 'faq', 'sources']:
+    for k in ['slug', 'title', 'desc', 'h1', 'lead', 'chip', 'mins', 'card', 'body_html', 'faq', 'sources', 'link_from']:
         if not p.get(k):
             die('missing field ' + k)
     slug = p['slug']
@@ -146,6 +148,12 @@ def build(p):
         die('body_html contains a forbidden tag')
     if len(p['sources']) < 1:
         die('needs at least one source')
+    words = len(re.sub(r'<[^>]+>', ' ', p['body_html']).split())
+    if not 850 <= words <= 1300:
+        die(f'body is {words} words; keep it between 900 and 1,200')
+    if not any(u in p['body_html'] or u in json.dumps(p.get('related', [])) for u in
+               ['/gohighlevel-for-med-spas/', '/gohighlevel-migration/', '/services/', '/ai-assistant/', '/work/']):
+        die('link to at least one service page (/gohighlevel-for-med-spas/, /gohighlevel-migration/, /services/, /ai-assistant/ or a /work/ case study) in body_html or related')
 
     prev = newest_post()                       # e.g. /blog/chiropractor-missed-calls/
     prev_file = prev.strip('/') + '/index.html'
@@ -247,6 +255,26 @@ def register(p, img):
     json.dump(log, open(lp, 'w'), indent=1)
 
 
+def link_from(p):
+    added = []
+    for old in p.get('link_from', [])[:2]:
+        f = f'blog/{old}/index.html'
+        if not os.path.exists(f) or old == p['slug']:
+            print('WARN: link_from post not found:', old); continue
+        t = open(f).read()
+        if f'href="/blog/{p["slug"]}/"' in t:
+            continue
+        link = f'<a href="/blog/{p["slug"]}/" class="relcase"><span class="mute">Related reading</span><b>{esc(p["h1"])} →</b></a>'
+        i = t.find('<h3>Frequently asked questions</h3>')
+        if i < 0:
+            i = t.find('</div>\n  ', t.find('<div class="abody">'))
+        if i < 0:
+            print('WARN: no insertion point in', old); continue
+        t = t[:i] + link + t[i:]
+        open(f, 'w').write(t); added.append(old)
+    return added
+
+
 def checks(slug):
     f = f'blog/{slug}/index.html'
     s = open(f).read()
@@ -276,6 +304,7 @@ if __name__ == '__main__':
     open(f'blog/{p["slug"]}/index.html', 'w').write(page)
     cover(p['slug'], p.get('cover_kicker', 'GoHighLevel update'), p['h1'])
     register(p, img)
+    print('related links added in:', link_from(p))
     e = checks(p['slug'])
     if e:
         print('CHECKS FAILED:'); [print(' -', x) for x in e]; sys.exit(2)
