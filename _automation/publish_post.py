@@ -179,13 +179,15 @@ def enhance(s, takeaways=None):
         return f'<h3 id="{hid}">{txt}</h3>'
     body = re.sub(r'<h3( id="[^"]*")?>(.*?)</h3>', addid, body)
     s = s[:a0] + body + s[a1:]
-    s = re.sub(r'<nav class="toc">.*?</nav>|<div class="tkw">.*?</div></div>', '', s, flags=re.S)
+    s = re.sub(r'<nav class="toc">.*?</nav>', '', s, flags=re.S)
+    if takeaways:
+        s = re.sub(r'<div class="tkw">.*?</div></div>', '', s, flags=re.S)
     extra = ''
     if takeaways:
         extra += '<div class="tkw"><b>In short</b><div><ul>' + ''.join(f'<li>{esc(t)}</li>' for t in takeaways) + '</ul></div></div>'
     words = len(re.sub(r'<[^>]+>', ' ', body).split())
     if len(heads) >= 4 and words >= 600:
-        extra += '<nav class="toc"><b>In this article</b><ol>' + ''.join(f'<li><a href="#{h}">{t}</a></li>' for h, t in heads) + '</ol></nav>'
+        extra += '<nav class="toc"><b>In this article</b><ol>' + ''.join('<li><a href="#%s">%s</a></li>' % (h, re.sub(r'^\d+[.)]\s*', '', t)) for h, t in heads) + '</ol></nav>'
     if extra:
         a0 = s.find('<div class="abody">')
         s = s[:a0] + extra + s[a0:]
