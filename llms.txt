@@ -6,6 +6,8 @@ Key facts:
 - Full name: Dennis Akinbobola
 - Role: GoHighLevel Solutions Architect, CRM developer and AI automation architect
 - Credential: HighLevel Certified Admin (issued 15 December 2026, valid to 15 December 2027): https://my-certificates.com/certificates/6b21ddaddd6f6fe5ac43e224
+- Credential: HighLevel AI Implementation Certification (issued 21 December 2026, valid to 21 December 2027): https://my-certificates.com/certificates/6b29c5ee425ddc97d7407215
+- Credential: HighLevel Business Advisor Certification (issued 21 December 2026, no expiry): https://my-certificates.com/certificates/6b29d400425ddc97d740928d
 - Upwork: Top Rated Plus, 60+ completed jobs, building CRM and automation systems since 2023
 - Tools: GoHighLevel (Conversation AI, Voice AI, AI Employee), Vapi, Retell AI, OpenAI, n8n, Make, Zapier, HubSpot, Salesforce, Stripe, Twilio
 - Contact: info@dennisakinbobola.com · book a call at https://dennisakinbobola.com/contact/#book
