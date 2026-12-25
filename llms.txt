@@ -41,6 +41,7 @@ Key facts:
 - [Pearlymedia Optometry](https://dennisakinbobola.com/work/pearly/): An optometry website presenting LASIK and eye-care services with clear booking paths.
 
 ## Guides
+- [Fake Facebook leads at your med spa? HighLevel's new phone verification fix](https://dennisakinbobola.com/blog/meta-lead-form-phone-verification-med-spas/): Meta lead forms built in HighLevel Ad Manager can now make leads confirm their phone number with an SMS code before submitting. Here's how med spas can use it to cut fake and mistyped leads.
 - [HighLevel's AI agent now chases no-shows: how dental practices refill the chair](https://dennisakinbobola.com/blog/ai-rebook-no-shows-dental-practices/): Conversation AI can now reach out first on cancellations and no-shows, with an optional send delay. How a dental practice can use it to rebook patients before the slot is lost.
 - [HighLevel Loyalty & Referral: how fitness studios keep members coming back](https://dennisakinbobola.com/blog/loyalty-referral-fitness-studios/): Points, referral links, wallet passes and 12 new workflow triggers, all inside HighLevel. How a fitness studio can use them to keep members and win referrals.
 - [HighLevel Voice AI now books jobs: how home service businesses stop losing calls](https://dennisakinbobola.com/blog/voice-ai-booking-home-services/): Voice AI in HighLevel's Flow Builder can now book, reschedule and cancel appointments on the call. A practical setup outline for HVAC, plumbing and cleaning businesses.

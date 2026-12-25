@@ -100,5 +100,17 @@
    "https://help.gohighlevel.com/support/solutions/articles/155000009456-conversation-ai-outbound"
   ],
   "topic_key": "conversation-ai-outbound-appointment-status-triggers"
+ },
+ {
+  "date": "2026-12-25",
+  "slug": "meta-lead-form-phone-verification-med-spas",
+  "title": "Fake Facebook leads at your med spa? HighLevel's new phone verification fix",
+  "chip": "GHL Update",
+  "sources": [
+   "https://ideas.gohighlevel.com/announcements/phone-number-otp-sms-verification-on-meta-lead-forms",
+   "https://help.gohighlevel.com/support/solutions/articles/155000002439-how-to-create-a-facebook-lead-form-in-ad-manager",
+   "https://help.gohighlevel.com/support/solutions/articles/155000003095-workflow-trigger-facebook-lead-form-submitted"
+  ],
+  "topic_key": "meta-lead-form-phone-otp-verification"
  }
 ]
